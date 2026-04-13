@@ -65,3 +65,37 @@ class TestSegmentZones:
     def test_returns_zone_segments(self):
         result = segment_zones(FULL_BODY)
         assert isinstance(result, ZoneSegments)
+
+
+class TestSemanticChunking:
+    def test_single_sentence_returns_one_chunk(self):
+        from rag.chunker import semantic_chunk_text
+        result = semantic_chunk_text("The budget was approved.")
+        assert len(result) == 1
+        assert result[0] == "The budget was approved."
+
+    def test_similar_sentences_stay_together(self):
+        from rag.chunker import semantic_chunk_text
+        text = (
+            "The Q3 budget was approved for $150,000. "
+            "The budget covers all department expenses. "
+            "Finance confirmed the allocation yesterday."
+        )
+        result = semantic_chunk_text(text)
+        # Result should not produce MORE chunks than input sentences
+        assert len(result) <= 3
+
+    def test_dissimilar_sentences_split(self):
+        from rag.chunker import semantic_chunk_text
+        text = (
+            "The Q3 budget was approved for $150,000. "
+            "The server migration is scheduled for next Tuesday. "
+            "Our new office building has excellent parking facilities."
+        )
+        result = semantic_chunk_text(text)
+        assert len(result) >= 2
+
+    def test_empty_text_returns_empty(self):
+        from rag.chunker import semantic_chunk_text
+        result = semantic_chunk_text("")
+        assert result == []

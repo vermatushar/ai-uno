@@ -3,7 +3,13 @@
 import re
 from dataclasses import dataclass
 
+import numpy as np
+from sentence_transformers import SentenceTransformer
+
 from rag.parser import ParsedEmail
+from rag.config import (
+    SEMANTIC_SIMILARITY_THRESHOLD,
+)
 
 
 @dataclass
@@ -40,6 +46,16 @@ FOOTER_PATTERNS = re.compile(
     r"this\s+email\s+(and\s+any|is\s+confidential)|if\s+you\s+are\s+not\s+the\s+intended)",
     re.IGNORECASE,
 )
+
+_sentence_model = None
+
+
+def _get_sentence_model() -> SentenceTransformer:
+    global _sentence_model
+    if _sentence_model is None:
+        from rag.config import SENTENCE_MODEL
+        _sentence_model = SentenceTransformer(SENTENCE_MODEL)
+    return _sentence_model
 
 
 def segment_zones(body: str) -> ZoneSegments:
@@ -84,3 +100,35 @@ def segment_zones(body: str) -> ZoneSegments:
     content = "\n".join(content_lines).strip()
 
     return ZoneSegments(greeting=greeting, content=content, closing=closing)
+
+
+def _split_sentences(text: str) -> list[str]:
+    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+    return [s.strip() for s in sentences if s.strip()]
+
+
+def semantic_chunk_text(text: str) -> list[str]:
+    sentences = _split_sentences(text)
+    if len(sentences) <= 1:
+        return sentences
+
+    model = _get_sentence_model()
+    embeddings = model.encode(sentences, convert_to_numpy=True)
+
+    chunks = []
+    current_chunk = [sentences[0]]
+
+    for i in range(1, len(sentences)):
+        sim = np.dot(embeddings[i - 1], embeddings[i]) / (
+            np.linalg.norm(embeddings[i - 1]) * np.linalg.norm(embeddings[i])
+        )
+        if sim < SEMANTIC_SIMILARITY_THRESHOLD:
+            chunks.append(" ".join(current_chunk))
+            current_chunk = [sentences[i]]
+        else:
+            current_chunk.append(sentences[i])
+
+    if current_chunk:
+        chunks.append(" ".join(current_chunk))
+
+    return chunks
