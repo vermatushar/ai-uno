@@ -99,3 +99,106 @@ class TestSemanticChunking:
         from rag.chunker import semantic_chunk_text
         result = semantic_chunk_text("")
         assert result == []
+
+
+from rag.parser import ParsedEmail
+
+
+def _make_email(body: str, email_id: str = "email_001") -> ParsedEmail:
+    return ParsedEmail(
+        email_id=email_id,
+        from_addr="alice@corp.com",
+        to_addr="bob@corp.com",
+        subject="Test Subject",
+        date="2024-09-01",
+        body=body,
+        is_malformed=False,
+        is_stub=False,
+        parse_method="standard",
+    )
+
+
+SHORT_BODY = """Hi Bob,
+
+Please review the Q3 budget proposal. The total is $150,000.
+
+Best regards,
+Alice"""
+
+LONG_BODY = (
+    "Hi Team,\n\n"
+    + " ".join([
+        f"The budget finance discussion covers money and allocation for item {i}."
+        for i in range(6)
+    ])
+    + " "
+    + " ".join([
+        f"The server migration infrastructure covers cloud and deployment for item {i}."
+        for i in range(6)
+    ])
+    + " "
+    + " ".join([
+        f"The parking facilities office covers building and amenities for item {i}."
+        for i in range(6)
+    ])
+    + " "
+    + " ".join([
+        f"The hiring recruitment talent covers team and headcount for item {i}."
+        for i in range(6)
+    ])
+    + " "
+    + " ".join([
+        f"The marketing campaign social covers media and brand for item {i}."
+        for i in range(6)
+    ])
+    + "\n\nRegards,\nAlice"
+)
+
+
+class TestChunkEmail:
+    def test_short_email_produces_whole_chunk(self):
+        from rag.chunker import chunk_email
+        email = _make_email(SHORT_BODY)
+        chunks = chunk_email(email)
+        assert len(chunks) >= 1
+        assert all(c.chunk_type == "whole" for c in chunks)
+
+    def test_chunk_has_metadata_prefix(self):
+        from rag.chunker import chunk_email
+        email = _make_email(SHORT_BODY)
+        chunks = chunk_email(email)
+        assert "[Email ID: email_001" in chunks[0].chunk_text
+        assert "From: alice@corp.com" in chunks[0].chunk_text
+        assert "Subject: Test Subject" in chunks[0].chunk_text
+
+    def test_chunk_metadata_dict(self):
+        from rag.chunker import chunk_email
+        email = _make_email(SHORT_BODY)
+        chunks = chunk_email(email)
+        assert chunks[0].metadata["email_id"] == "email_001"
+        assert chunks[0].metadata["from_addr"] == "alice@corp.com"
+        assert chunks[0].metadata["subject"] == "Test Subject"
+
+    def test_whole_chunk_parent_equals_chunk(self):
+        from rag.chunker import chunk_email
+        email = _make_email(SHORT_BODY)
+        chunks = chunk_email(email)
+        for c in chunks:
+            if c.chunk_type == "whole":
+                assert c.parent_text == c.chunk_text
+
+    def test_long_email_produces_child_chunks(self):
+        from rag.chunker import chunk_email
+        email = _make_email(LONG_BODY)
+        chunks = chunk_email(email)
+        assert len(chunks) >= 2
+        child_chunks = [c for c in chunks if c.chunk_type == "child"]
+        if len(chunks) > 1:
+            assert len(child_chunks) >= 1
+
+    def test_chunk_ids_are_unique(self):
+        from rag.chunker import chunk_email
+        email = _make_email(LONG_BODY)
+        chunks = chunk_email(email)
+        ids = [c.chunk_id for c in chunks]
+        assert len(ids) == len(set(ids))

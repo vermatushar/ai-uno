@@ -9,6 +9,8 @@ from sentence_transformers import SentenceTransformer
 from rag.parser import ParsedEmail
 from rag.config import (
     SEMANTIC_SIMILARITY_THRESHOLD,
+    SEMANTIC_EXTEND_THRESHOLD,
+    PARENT_CHILD_WORD_THRESHOLD,
 )
 
 
@@ -132,3 +134,70 @@ def semantic_chunk_text(text: str) -> list[str]:
         chunks.append(" ".join(current_chunk))
 
     return chunks
+
+
+def _build_metadata_prefix(email: ParsedEmail) -> str:
+    return (
+        f"[Email ID: {email.email_id} | "
+        f"From: {email.from_addr} | "
+        f"To: {email.to_addr} | "
+        f"Subject: {email.subject} | "
+        f"Date: {email.date}]"
+    )
+
+
+def _build_metadata_dict(email: ParsedEmail, zone: str = "content") -> dict:
+    return {
+        "email_id": email.email_id,
+        "from_addr": email.from_addr,
+        "to_addr": email.to_addr,
+        "subject": email.subject,
+        "date": email.date,
+        "is_malformed": email.is_malformed,
+        "is_stub": email.is_stub,
+        "zone": zone,
+        "parse_method": email.parse_method,
+    }
+
+
+def chunk_email(email: ParsedEmail, enriched_metadata: dict | None = None) -> list[Chunk]:
+    zones = segment_zones(email.body)
+    content = zones.content
+    if not content:
+        content = email.body
+
+    semantic_chunks = semantic_chunk_text(content)
+    if not semantic_chunks:
+        semantic_chunks = [content] if content else [email.body]
+
+    prefix = _build_metadata_prefix(email)
+    base_metadata = _build_metadata_dict(email)
+    if enriched_metadata:
+        base_metadata.update(enriched_metadata)
+
+    word_count = len(email.body.split())
+
+    if word_count > PARENT_CHILD_WORD_THRESHOLD and len(semantic_chunks) > 1:
+        full_parent = f"{prefix}\n{content}"
+        chunks = []
+        for i, chunk_text in enumerate(semantic_chunks):
+            augmented = f"{prefix}\n{chunk_text}"
+            chunks.append(Chunk(
+                chunk_id=f"{email.email_id}_chunk_{i}",
+                email_id=email.email_id,
+                chunk_text=augmented,
+                parent_text=full_parent,
+                metadata={**base_metadata, "chunk_index": i},
+                chunk_type="child",
+            ))
+        return chunks
+    else:
+        full_text = f"{prefix}\n{content}"
+        return [Chunk(
+            chunk_id=f"{email.email_id}_chunk_0",
+            email_id=email.email_id,
+            chunk_text=full_text,
+            parent_text=full_text,
+            metadata={**base_metadata, "chunk_index": 0},
+            chunk_type="whole",
+        )]
