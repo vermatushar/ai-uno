@@ -12,6 +12,7 @@ from rag.config import (
     TOP_K_PER_QUERY,
 )
 from rag.embedder import embed_query, embed_texts
+from rag.retry import retry_on_rate_limit
 
 _client = None
 _ranker = None
@@ -43,6 +44,7 @@ def _get_ranker() -> Ranker:
     return _ranker
 
 
+@retry_on_rate_limit
 def _call_gemini(prompt: str) -> str:
     """Call Gemini Flash and return the response text."""
     client = _get_client()

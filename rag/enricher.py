@@ -3,6 +3,8 @@
 import json
 from dataclasses import dataclass, field
 
+from rag.retry import retry_on_rate_limit
+
 from google import genai
 
 from rag.config import GEMINI_API_KEY, GENERATION_MODEL
@@ -50,6 +52,7 @@ def _get_client():
     return _client
 
 
+@retry_on_rate_limit
 def _call_gemini(prompt: str) -> str:
     """Call Gemini Flash and return the text response."""
     client = _get_client()

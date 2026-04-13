@@ -2,6 +2,7 @@
 
 import re
 
+from rag.retry import retry_on_rate_limit
 from rag.config import (
     DECLINE_KEYWORDS_SHORT,
     DECLINE_PHRASES,
@@ -125,6 +126,7 @@ def check_entity_grounding(answer: str, chunks: list[dict]) -> bool:
     return ratio <= ENTITY_UNSUPPORTED_THRESHOLD
 
 
+@retry_on_rate_limit
 def _call_gemini_judge(prompt: str) -> int:
     """Call Gemini Flash as a judge, extracting a 1-5 score."""
     client = _get_client()

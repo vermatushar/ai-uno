@@ -1,6 +1,7 @@
 """Evaluation script: Recall@5, Answer Accuracy, Hallucination Rate."""
 
 import json
+import os
 import sys
 import time
 
@@ -12,19 +13,22 @@ from rag.pipeline import RAGPipeline
 def run_evaluation(pipeline: RAGPipeline, queries_path: str) -> dict:
     """Run evaluation against gold-labeled test queries.
 
-    Expected JSON format:
-    [
-        {
-            "query": "...",
-            "answerable": true/false,
-            "source_email_id": "email_042",
-            "reference_answer": "..."
-        },
-        ...
-    ]
+    Supports two JSON formats:
+    - Flat array: [{"query": ..., "answerable": ..., "source_email_id": ...}, ...]
+    - Wrapped:    {"queries": [{"query": ..., "answerable": ..., "source_emails": [...]}]}
+
+    source_emails entries like "email_003.txt" are normalized to "email_003" for matching.
     """
     with open(queries_path, "r") as f:
-        test_queries = json.load(f)
+        raw = json.load(f)
+
+    # Support both flat array and {"queries": [...]} formats
+    if isinstance(raw, list):
+        test_queries = raw
+    elif isinstance(raw, dict) and "queries" in raw:
+        test_queries = raw["queries"]
+    else:
+        raise ValueError(f"Unexpected test_queries.json format: {type(raw)}")
 
     answerable = [q for q in test_queries if q.get("answerable", True)]
     unanswerable = [q for q in test_queries if not q.get("answerable", True)]
@@ -43,14 +47,19 @@ def run_evaluation(pipeline: RAGPipeline, queries_path: str) -> dict:
 
     for i, q in enumerate(answerable):
         query_text = q["query"]
-        source_id = q.get("source_email_id", "")
-        reference = q.get("reference_answer", "")
+        # Support both "source_email_id" (single) and "source_emails" (list of filenames)
+        source_ids = []
+        if "source_emails" in q:
+            source_ids = [os.path.splitext(s)[0] for s in q["source_emails"]]
+        elif "source_email_id" in q:
+            source_ids = [q["source_email_id"]]
+        reference = q.get("reference_answer", "") or ""
 
         result = pipeline.query(query_text)
         answer = result["answer"]
         retrieved_ids = result["retrieved_email_ids"]
 
-        recall_hit = source_id in retrieved_ids
+        recall_hit = any(sid in retrieved_ids for sid in source_ids)
         if recall_hit:
             recall_hits += 1
 
@@ -63,7 +72,7 @@ def run_evaluation(pipeline: RAGPipeline, queries_path: str) -> dict:
             "type": "answerable",
             "recall_hit": recall_hit,
             "accuracy_hit": accuracy_hit,
-            "source_id": source_id,
+            "source_ids": source_ids,
             "retrieved_ids": retrieved_ids,
             "reference": reference,
             "answer": answer,

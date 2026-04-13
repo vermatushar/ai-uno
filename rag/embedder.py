@@ -4,6 +4,7 @@ from google import genai
 from google.genai import types
 
 from rag.config import GEMINI_API_KEY, EMBEDDING_MODEL
+from rag.retry import retry_on_rate_limit
 
 _client = None
 
@@ -13,6 +14,17 @@ def _get_client():
     if _client is None:
         _client = genai.Client(api_key=GEMINI_API_KEY)
     return _client
+
+
+@retry_on_rate_limit
+def _embed_batch(client, batch: list[str], task_type: str) -> list[list[float]]:
+    """Embed a single batch with retry."""
+    result = client.models.embed_content(
+        model=EMBEDDING_MODEL,
+        contents=batch,
+        config=types.EmbedContentConfig(task_type=task_type),
+    )
+    return [emb.values for emb in result.embeddings]
 
 
 def embed_texts(
@@ -25,13 +37,8 @@ def embed_texts(
     all_embeddings = []
     for i in range(0, len(texts), batch_size):
         batch = texts[i : i + batch_size]
-        result = client.models.embed_content(
-            model=EMBEDDING_MODEL,
-            contents=batch,
-            config=types.EmbedContentConfig(task_type=task_type),
-        )
-        for emb in result.embeddings:
-            all_embeddings.append(emb.values)
+        batch_embs = _embed_batch(client, batch, task_type)
+        all_embeddings.extend(batch_embs)
     return all_embeddings
 
 

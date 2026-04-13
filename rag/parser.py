@@ -70,7 +70,10 @@ def _parse_standard(text: str) -> dict | None:
         if isinstance(body, bytes):
             body = body.decode("utf-8", errors="replace")
 
-        if from_addr or to_addr or subject:
+        # Require at least from_addr for standard parse to be considered successful.
+        # Some emails have non-standard header ordering (Subject first, then blank
+        # line, then From/To inside body) — let regex fallback handle those.
+        if from_addr and (to_addr or subject):
             return {
                 "from_addr": from_addr,
                 "to_addr": to_addr,
@@ -94,11 +97,15 @@ def _parse_regex(text: str) -> dict | None:
     if not (from_addr or to_addr):
         return None
 
+    # Extract body: skip all header-like lines and blank separators at the top
+    header_pattern = re.compile(r"^(From|To|Subject|Date|Cc|Bcc|Reply-To|Content-Type|MIME-Version)\s*:", re.IGNORECASE)
     lines = text.split("\n")
     body_start = 0
     for i, line in enumerate(lines):
-        if line.strip() == "" and i > 0:
+        stripped = line.strip()
+        if stripped == "" or header_pattern.match(stripped):
             body_start = i + 1
+        else:
             break
     body = "\n".join(lines[body_start:]).strip()
 
@@ -136,7 +143,7 @@ def parse_email(text: str, email_id: str) -> ParsedEmail:
 
     is_malformed = (
         was_garbled
-        or result["parse_method"] != "standard"
+        or result["parse_method"] == "raw"
         or not result["subject"]
         or not result["from_addr"]
     )

@@ -2,6 +2,7 @@
 
 from rag.config import DECLINE_RESPONSE, GENERATION_MODEL, GEMINI_API_KEY
 from rag.retriever import _get_client
+from rag.retry import retry_on_rate_limit
 
 GENERATION_PROMPT = """You are an email assistant. Answer the user's question using ONLY the email context provided below.
 
@@ -34,6 +35,7 @@ def format_context(results: list[dict]) -> str:
     return "\n".join(parts)
 
 
+@retry_on_rate_limit
 def _call_gemini(prompt: str) -> str:
     """Call Gemini Flash and return the response text."""
     client = _get_client()
