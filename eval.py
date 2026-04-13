@@ -92,7 +92,7 @@ def run_evaluation(pipeline: RAGPipeline, queries_path: str) -> dict:
         })
         print(
             f"  [U{i+1}/{len(unanswerable)}] "
-            f"Hallucination={'N' if is_hallucination else 'Y'} | "
+            f"Hallucination={'Y' if is_hallucination else 'N'} | "
             f"{query_text[:60]}..."
         )
 
