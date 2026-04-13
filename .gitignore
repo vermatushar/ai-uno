@@ -7,3 +7,6 @@ build/
 .chromadb/
 chroma_data/
 .pytest_cache/
+.DS_Store
+.idea/
+input/
