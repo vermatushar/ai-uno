@@ -2,6 +2,7 @@
 
 import os
 import shutil
+import tempfile
 
 import pytest
 from unittest.mock import patch, MagicMock
@@ -89,3 +90,80 @@ class TestRAGPipelineQuery:
         finally:
             if os.path.exists(chroma_dir):
                 shutil.rmtree(chroma_dir)
+
+
+@pytest.fixture
+def sample_emails_dir():
+    """Create a temp directory with sample email files."""
+    tmpdir = tempfile.mkdtemp()
+    emails = [
+        ("email_001.txt", """From: alice@corp.com
+To: bob@corp.com
+Subject: Q3 Budget Approval
+Date: 2024-09-01
+
+Hi Bob,
+
+The Q3 budget of $150,000 has been approved. Please proceed with the allocations
+for the marketing and engineering departments as discussed in our last meeting.
+
+Best regards,
+Alice"""),
+        ("email_002.txt", """From: charlie@corp.com
+To: team@corp.com
+Subject: Server Migration Update
+Date: 2024-09-02
+
+Team,
+
+The server migration to AWS is scheduled for October 15th. All services will
+experience a 2-hour downtime window from 2am to 4am EST. Please ensure your
+applications have proper health checks configured.
+
+Thanks,
+Charlie"""),
+        ("email_003.txt", """From: dave@corp.com
+To: eve@corp.com
+Subject: Client Meeting Notes
+Date: 2024-09-03
+
+Hi Eve,
+
+Following our meeting with Acme Corp today, they've agreed to extend the contract
+through Q4 2024. The new terms include a 15% discount on volume orders above
+10,000 units. Frank from legal will send the updated contract by Friday.
+
+Regards,
+Dave"""),
+    ]
+    for fname, content in emails:
+        with open(os.path.join(tmpdir, fname), "w") as f:
+            f.write(content)
+    yield tmpdir
+    shutil.rmtree(tmpdir)
+
+
+class TestFullRoundTrip:
+    """Integration test — requires GEMINI_API_KEY set in environment."""
+
+    @pytest.mark.skipif(
+        not os.environ.get("GEMINI_API_KEY"),
+        reason="GEMINI_API_KEY not set"
+    )
+    def test_ingest_and_query(self, sample_emails_dir):
+        chroma_dir = tempfile.mkdtemp()
+        try:
+            pipeline = RAGPipeline(chroma_dir=chroma_dir)
+
+            # Ingest
+            result = pipeline.ingest(sample_emails_dir)
+            assert result["emails_parsed"] == 3
+            assert result["chunks_created"] >= 3
+
+            # Query
+            result = pipeline.query("What was the Q3 budget amount?")
+            assert "answer" in result
+            assert len(result["retrieved"]) > 0
+            assert "email_001" in result["retrieved_email_ids"]
+        finally:
+            shutil.rmtree(chroma_dir)
