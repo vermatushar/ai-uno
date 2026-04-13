@@ -1,7 +1,6 @@
 """CLI entry point for the Mini RAG System."""
 
 import sys
-import json
 
 from rag.config import EMAILS_DIR, TEST_QUERIES_PATH
 from rag.pipeline import RAGPipeline

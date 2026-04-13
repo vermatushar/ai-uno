@@ -1,9 +1,9 @@
 """RAG Pipeline orchestrator: ingest() and query() entry points."""
 
 from rag.config import CHROMA_PERSIST_DIR
-from rag.parser import load_emails, ParsedEmail
-from rag.chunker import chunk_email, Chunk
-from rag.enricher import enrich_emails_batch, EnrichedMetadata
+from rag.parser import load_emails
+from rag.chunker import chunk_email, Chunk, _build_metadata_prefix, _build_metadata_dict
+from rag.enricher import enrich_emails_batch
 from rag.embedder import embed_texts
 from rag.store import VectorStore
 from rag.retriever import retrieve
@@ -48,8 +48,6 @@ class RAGPipeline:
         for email in emails:
             enriched = enrichments.get(email.email_id)
             if enriched and enriched.summary:
-                from rag.chunker import _build_metadata_prefix, _build_metadata_dict
-
                 prefix = _build_metadata_prefix(email)
                 summary_chunk = Chunk(
                     chunk_id=f"{email.email_id}_summary",
