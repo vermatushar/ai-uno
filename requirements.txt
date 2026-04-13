@@ -1,0 +1,8 @@
+google-genai>=1.0.0
+chromadb>=0.6.0
+flashrank>=0.2.0
+sentence-transformers>=3.0.0
+ftfy>=6.0
+chardet>=5.0
+pytest>=8.0
+python-dotenv>=1.0.0
