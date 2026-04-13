@@ -12,8 +12,9 @@ from rag.grounding import check_grounding
 
 
 class RAGPipeline:
-    def __init__(self, chroma_dir: str | None = None):
+    def __init__(self, chroma_dir: str | None = None, skip_enrichment: bool = False):
         self.store = VectorStore(persist_dir=chroma_dir or CHROMA_PERSIST_DIR)
+        self.skip_enrichment = skip_enrichment
 
     def ingest(self, emails_dir: str) -> dict:
         """Full ingestion pipeline: parse -> enrich -> chunk -> embed -> store."""
@@ -25,8 +26,12 @@ class RAGPipeline:
             f"{sum(1 for e in emails if e.is_stub)} stubs)"
         )
 
-        print("Enriching emails with LLM metadata...")
-        enrichments = enrich_emails_batch(emails)
+        if self.skip_enrichment:
+            print("Skipping LLM metadata enrichment (skip_enrichment=True)...")
+            enrichments = {}
+        else:
+            print("Enriching emails with LLM metadata...")
+            enrichments = enrich_emails_batch(emails)
 
         print("Chunking emails...")
         all_chunks: list[Chunk] = []

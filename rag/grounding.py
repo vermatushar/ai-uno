@@ -2,17 +2,14 @@
 
 import re
 
-from rag.retry import retry_on_rate_limit
 from rag.config import (
     DECLINE_KEYWORDS_SHORT,
     DECLINE_PHRASES,
     DECLINE_RESPONSE,
     ENTITY_UNSUPPORTED_THRESHOLD,
-    GEMINI_API_KEY,
-    GENERATION_MODEL,
     LLM_JUDGE_THRESHOLD,
 )
-from rag.retriever import _get_client
+from rag.llm import call_llm
 
 JUDGE_PROMPT = """Rate on a scale of 1 to 5 how well the answer is supported by the provided context.
 
@@ -74,28 +71,40 @@ def _is_decline(answer: str) -> bool:
     Full-phrase matching decline detection — avoids false positives.
 
     An answer is a decline if:
-    1. The entire normalized answer matches a DECLINE_PHRASES entry
-    2. A complete sentence in the answer matches a DECLINE_PHRASES entry
-    3. The answer is short (< 15 chars) and contains a DECLINE_KEYWORDS_SHORT keyword
+    1. The entire normalized answer matches a DECLINE_PHRASES entry (after stripping quotes)
+    2. The first paragraph/line of the answer matches a DECLINE_PHRASES entry
+    3. A complete sentence in the answer matches a DECLINE_PHRASES entry
+    4. The answer is short (< 15 chars) and contains a DECLINE_KEYWORDS_SHORT keyword
     """
-    normalized = answer.strip().lower()
+    # Strip surrounding quotation marks and whitespace
+    stripped = answer.strip().strip('"\'').strip()
+    normalized = stripped.lower()
 
-    # Rule 1: entire answer matches a decline phrase
-    if normalized in DECLINE_PHRASES:
-        return True
+    # Rule 1: entire answer (after stripping quotes) matches a decline phrase
+    # Also check with trailing punctuation removed
+    for variant in [normalized, normalized.rstrip('.!?')]:
+        if variant in DECLINE_PHRASES or variant + '.' in DECLINE_PHRASES:
+            return True
 
-    # Rule 2: a complete sentence in the answer matches a decline phrase
-    # Split into sentences
+    # Rule 2: first paragraph matches a decline phrase
+    # (catches "I cannot find...\n\nThe email mentions..." patterns)
+    paragraphs = [p.strip().strip('"\'').strip() for p in normalized.split('\n\n') if p.strip()]
+    if paragraphs:
+        first_para = paragraphs[0].rstrip('.!?').strip()
+        if first_para in DECLINE_PHRASES or first_para + '.' in DECLINE_PHRASES:
+            return True
+
+    # Rule 3: a complete sentence in the answer matches a decline phrase
     sentences = re.split(r'(?<=[.!?])\s+', normalized)
     for sentence in sentences:
-        sentence = sentence.strip().rstrip('.!?').strip()
+        sentence = sentence.strip().strip('"\'').strip().rstrip('.!?').strip()
         sentence_with_period = sentence + '.'
         if sentence in DECLINE_PHRASES or sentence_with_period in DECLINE_PHRASES:
             return True
 
-    # Rule 3: short answer (< 15 chars) with decline keyword
-    if len(answer.strip()) < 15:
-        lower = answer.strip().lower()
+    # Rule 4: short answer (< 15 chars) with decline keyword
+    if len(stripped) < 15:
+        lower = stripped.lower()
         for keyword in DECLINE_KEYWORDS_SHORT:
             if keyword in lower:
                 return True
@@ -126,16 +135,9 @@ def check_entity_grounding(answer: str, chunks: list[dict]) -> bool:
     return ratio <= ENTITY_UNSUPPORTED_THRESHOLD
 
 
-@retry_on_rate_limit
-def _call_gemini_judge(prompt: str) -> int:
-    """Call Gemini Flash as a judge, extracting a 1-5 score."""
-    client = _get_client()
-    response = client.models.generate_content(
-        model=GENERATION_MODEL,
-        contents=prompt,
-    )
-    raw = response.text.strip()
-    # Extract first integer found in response
+def _call_llm_judge(prompt: str) -> int:
+    """Call LLM as a judge, extracting a 1-5 score."""
+    raw = call_llm(prompt, max_tokens=16)
     match = re.search(r'[1-5]', raw)
     if match:
         return int(match.group())
@@ -164,7 +166,7 @@ def check_grounding(answer: str, chunks: list[dict]) -> str:
         (r.get("parent_text") or r.get("chunk_text", "")) for r in chunks
     )
     prompt = JUDGE_PROMPT.format(context=context, answer=answer)
-    score = _call_gemini_judge(prompt)
+    score = _call_llm_judge(prompt)
 
     # Check 2: LLM judge score
     if score < LLM_JUDGE_THRESHOLD:

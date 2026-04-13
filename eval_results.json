@@ -1,0 +1,1402 @@
+{
+  "metrics": {
+    "recall_at_5": 1.0,
+    "answer_accuracy": 0.9333333333333333,
+    "hallucination_rate": 0.04
+  },
+  "targets": {
+    "recall_at_5": 0.8,
+    "answer_accuracy": 0.75,
+    "hallucination_rate": 0.2
+  },
+  "details": [
+    {
+      "query": "Who sent a budget approval request to Yvonne Griffin?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_003"
+      ],
+      "retrieved_ids": [
+        "email_027",
+        "email_068",
+        "email_026",
+        "email_003"
+      ],
+      "reference": "Felix Jordan",
+      "answer": "Felix Jordan (felix.jordan@tech.io) sent a budget approval request to Yvonne Griffin, as seen in email_003 with the subject \"Budget Approval.\""
+    },
+    {
+      "query": "What is the email address of Felix Jordan?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": false,
+      "source_ids": [
+        "email_003"
+      ],
+      "retrieved_ids": [
+        "email_094",
+        "email_003",
+        "email_064"
+      ],
+      "reference": "felix.jordan@tech.io",
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "Who did Nathan Gibson write to regarding a deadline extension?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_008"
+      ],
+      "retrieved_ids": [
+        "email_022",
+        "email_008",
+        "email_049"
+      ],
+      "reference": "Rachel Hill",
+      "answer": "Based on email_008, Nathan Gibson wrote to **Rachel Hill** (rachel.hill@tech.io) regarding a deadline extension."
+    },
+    {
+      "query": "What email domain does Nathan Gibson work at?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_008"
+      ],
+      "retrieved_ids": [
+        "email_022",
+        "email_008",
+        "email_043"
+      ],
+      "reference": "corp.org",
+      "answer": "Based on the emails, Nathan Gibson works at the **corp.org** domain, as seen from his email address nathan.gibson@corp.org (Email ID: email_008)."
+    },
+    {
+      "query": "Who reported a technical issue to Ora Scott?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_019"
+      ],
+      "retrieved_ids": [
+        "email_039",
+        "email_032",
+        "email_019",
+        "email_045"
+      ],
+      "reference": "Brian Marshall",
+      "answer": "Brian Marshall (brian.marshall@tech.io) reported a technical issue to Ora Scott, as seen in email_019 with the subject \"Technical Issue.\""
+    },
+    {
+      "query": "What subject did Wendy Mcdonald write to Kane Harris about?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_035"
+      ],
+      "retrieved_ids": [
+        "email_020",
+        "email_035",
+        "email_052"
+      ],
+      "reference": "Client Feedback",
+      "answer": "Wendy Mcdonald wrote to Kane Harris about **\"Client Feedback\"** (Email ID: email_035). In the email, she shared positive client feedback on a recent project delivery and proposed scheduling a debrief meeting to discuss improvements and future collaboration."
+    },
+    {
+      "query": "Who received a vendor proposal from Thomas Chavez?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_030"
+      ],
+      "retrieved_ids": [
+        "email_071",
+        "email_030",
+        "email_091"
+      ],
+      "reference": "Felix Rivera",
+      "answer": "Felix Rivera (felix.rivera@enterprise.com) received the vendor proposal from Thomas Chavez, as seen in email_030 where Thomas Chavez (thomas.chavez@corp.org) sent the email to Felix Rivera with the subject \"Vendor Proposal.\""
+    },
+    {
+      "query": "What email domain does Felix Rivera work at?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_030"
+      ],
+      "retrieved_ids": [
+        "email_030",
+        "email_003",
+        "email_073",
+        "email_064"
+      ],
+      "reference": "enterprise.com",
+      "answer": "Based on Email 1/2, Felix Rivera's email address is **felix.rivera@enterprise.com**, meaning he works at the **enterprise.com** domain."
+    },
+    {
+      "query": "Who did Xander Mitchell send a performance review email to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_040"
+      ],
+      "retrieved_ids": [
+        "email_076",
+        "email_040",
+        "email_057"
+      ],
+      "reference": "Henry Howard",
+      "answer": "Based on the available emails, Xander Mitchell sent performance review emails to **Henry Howard** (henry.howard@corp.org) and **Iris Jones** (iris.jones@business.net), as seen in email_040 and email_076 respectively."
+    },
+    {
+      "query": "Who did Carter Ward report a technical issue to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_045"
+      ],
+      "retrieved_ids": [
+        "email_032",
+        "email_067",
+        "email_019",
+        "email_045"
+      ],
+      "reference": "Kane Kelly",
+      "answer": "Based on email_045, Carter Ward reported a technical issue to **Kane Kelly** (kane.kelly@tech.io)."
+    },
+    {
+      "query": "What is Carter Ward's email address?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_045"
+      ],
+      "retrieved_ids": [
+        "email_013",
+        "email_065",
+        "email_045"
+      ],
+      "reference": "carter.ward@business.net",
+      "answer": "Carter Ward's email address is **carter.ward@business.net**, as seen in multiple emails where he is listed as the sender (e.g., Email ID: email\\_065 and email\\_045)."
+    },
+    {
+      "query": "Who sent a vendor proposal to Anna Aguilar?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_070"
+      ],
+      "retrieved_ids": [
+        "email_071",
+        "email_044",
+        "email_070",
+        "email_081"
+      ],
+      "reference": "Hope Nelson",
+      "answer": "Based on email_070, **Hope Nelson** (hope.nelson@corp.org) sent a Vendor Proposal email to Anna Aguilar (anna.aguilar@company.com)."
+    },
+    {
+      "query": "Who did Nia Gonzales schedule a performance review with?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_080"
+      ],
+      "retrieved_ids": [
+        "email_098",
+        "email_080",
+        "email_051",
+        "email_053"
+      ],
+      "reference": "Skyler Lee",
+      "answer": "Based on email_080, Nia Gonzales scheduled a performance review with **Skyler Lee** (skyler.lee@business.net). In her email, she expressed being impressed with Skyler's progress and strong technical skills over the past year."
+    },
+    {
+      "query": "Who sent a team announcement to Finley Patterson?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_075"
+      ],
+      "retrieved_ids": [
+        "email_063",
+        "email_006",
+        "email_075"
+      ],
+      "reference": "Gray Castro",
+      "answer": "Gray Castro (gray.castro@business.net) sent a Team Announcement to Finley Patterson (finley.patterson@enterprise.com), as seen in email_075."
+    },
+    {
+      "query": "Who did River Bryant send a vendor proposal to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_085"
+      ],
+      "retrieved_ids": [
+        "email_071",
+        "email_085",
+        "email_070",
+        "email_073"
+      ],
+      "reference": "Emma Reynolds",
+      "answer": "River Bryant sent the vendor proposal email to **Emma Reynolds** (emma.reynolds@corp.org), as seen in email_085."
+    },
+    {
+      "query": "What subject did Logan West write to Oscar Cooper about?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_100"
+      ],
+      "retrieved_ids": [
+        "email_057",
+        "email_072",
+        "email_100"
+      ],
+      "reference": "Project Update",
+      "answer": "Logan West wrote to Oscar Cooper about a **Project Update** (Email ID: email_100, Subject: Project Update), providing details on the project's progress, challenges encountered during the integration phase, and confidence in meeting the upcoming milestone on time."
+    },
+    {
+      "query": "Who did Drew Gibson request a deadline extension from?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_022"
+      ],
+      "retrieved_ids": [
+        "email_022",
+        "email_008",
+        "email_049"
+      ],
+      "reference": "Finley Rodriguez",
+      "answer": "Drew Gibson requested a deadline extension from **Finley Rodriguez** (finley.rodriguez@enterprise.com), as seen in email_022 with the subject \"Deadline Extension.\""
+    },
+    {
+      "query": "What subject did Kate Hughes write to Wanda Owens about?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_009"
+      ],
+      "retrieved_ids": [
+        "email_009",
+        "email_004",
+        "email_090"
+      ],
+      "reference": "Team Announcement",
+      "answer": "Based on the email context, Kate Hughes (kate.hughes@business.net) wrote to Wanda Owens (wanda.owens@corp.org) about a **Team Announcement**, specifically regarding an upcoming team restructuring set to take effect next month, with a team meeting planned for the following week to discuss the details."
+    },
+    {
+      "query": "Who sent a client feedback email to Yara Henderson?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_018"
+      ],
+      "retrieved_ids": [
+        "email_016",
+        "email_038",
+        "email_018"
+      ],
+      "reference": "Peyton Jenkins",
+      "answer": "Peyton Jenkins (peyton.jenkins@corp.org) sent a \"Client Feedback\" email to Yara Henderson (yara.henderson@company.com), as seen in email_018."
+    },
+    {
+      "query": "Who sent a performance review email to Blake Simmons?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_051"
+      ],
+      "retrieved_ids": [
+        "email_011",
+        "email_051",
+        "email_041",
+        "email_074"
+      ],
+      "reference": "Alice Lopez",
+      "answer": "Alice Lopez (alice.lopez@business.net) sent a performance review email to Blake Simmons (blake.simmons@business.net), as seen in email_051 with the subject \"Performance Review.\" In the email, she expressed being impressed with his progress and technical contributions throughout the year."
+    },
+    {
+      "query": "What is the email address of Tara Woods?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_001"
+      ],
+      "retrieved_ids": [
+        "email_001",
+        "email_053",
+        "email_087"
+      ],
+      "reference": "tara.woods@enterprise.com",
+      "answer": "Based on the email context provided, Tara Woods' email address is **tara.woods@enterprise.com**, as seen in emails **email_001** (sender) and **email_087** (recipient)."
+    },
+    {
+      "query": "Who did Gray Price send a training opportunity email to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_002"
+      ],
+      "retrieved_ids": [
+        "email_041",
+        "email_060",
+        "email_042",
+        "email_002"
+      ],
+      "reference": "Tara Gomez",
+      "answer": "Gray Price sent the training opportunity email to **Tara Gomez** (tara.gomez@tech.io), as seen in Email ID email_002."
+    },
+    {
+      "query": "Who did Rowan Wood send a project update to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_004"
+      ],
+      "retrieved_ids": [
+        "email_004",
+        "email_015",
+        "email_017"
+      ],
+      "reference": "Wanda Owens",
+      "answer": "Rowan Wood sent a project update to **Wanda Owens** (wanda.owens@corp.org), as seen in email_004 with the subject \"Project Update.\""
+    },
+    {
+      "query": "What email domain does Sean Cox work at?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_005"
+      ],
+      "retrieved_ids": [
+        "email_063",
+        "email_005",
+        "email_038"
+      ],
+      "reference": "enterprise.com",
+      "answer": "Based on the email context, Sean Cox works at the **enterprise.com** domain, as shown by his email address sean.cox@enterprise.com (Email ID: email_005)."
+    },
+    {
+      "query": "Who did Quincy Patterson send a team announcement to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_006"
+      ],
+      "retrieved_ids": [
+        "email_075",
+        "email_006",
+        "email_029"
+      ],
+      "reference": "Zack Moore",
+      "answer": "Based on the email context, Quincy Patterson (quincy.patterson@corp.org) sent the Team Announcement to **Zack Moore** (zack.moore@business.net), as seen in email_006."
+    },
+    {
+      "query": "What is River Stewart's email address?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": false,
+      "source_ids": [
+        "email_007"
+      ],
+      "retrieved_ids": [
+        "email_007",
+        "email_085",
+        "email_067",
+        "email_031"
+      ],
+      "reference": "river.stewart@business.net",
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "Who did Hayden Stewart send a team announcement to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_010"
+      ],
+      "retrieved_ids": [
+        "email_010",
+        "email_067",
+        "email_005",
+        "email_063"
+      ],
+      "reference": "Reese Cooper",
+      "answer": "Based on the email context, Hayden Stewart sent the Team Announcement to **Reese Cooper** (reese.cooper@tech.io), as shown in Email ID email_010."
+    },
+    {
+      "query": "Who sent a performance review email to Xara Phillips?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_011"
+      ],
+      "retrieved_ids": [
+        "email_011",
+        "email_052",
+        "email_053"
+      ],
+      "reference": "Opal Morris",
+      "answer": "Opal Morris (opal.morris@company.com) sent the performance review email to Xara Phillips, as seen in email_011 with the subject \"Performance Review.\""
+    },
+    {
+      "query": "What subject did Kane Kelly write to Wanda Turner about?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_012"
+      ],
+      "retrieved_ids": [
+        "email_020",
+        "email_012",
+        "email_045"
+      ],
+      "reference": "Project Update",
+      "answer": "Kane Kelly wrote to Wanda Turner about a **Project Update** (email_012), providing her with the current project status, including progress made, integration challenges resolved, and confidence in meeting the upcoming milestone on time."
+    },
+    {
+      "query": "Who did Brandon Perry send a budget approval email to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_013"
+      ],
+      "retrieved_ids": [
+        "email_066",
+        "email_013",
+        "email_091",
+        "email_096"
+      ],
+      "reference": "Zack Carter",
+      "answer": "Brandon Perry sent the budget approval email to **Zack Carter** (zack.carter@business.net), as seen in Email ID email_013."
+    },
+    {
+      "query": "What email domain does Jake Henderson work at?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_014"
+      ],
+      "retrieved_ids": [
+        "email_014",
+        "email_018",
+        "email_096"
+      ],
+      "reference": "corp.org",
+      "answer": "Based on the emails in the context, Jake Henderson works at the domain **corp.org**, as seen from his email address jake.henderson@corp.org (emails email_014 and email_096)."
+    },
+    {
+      "query": "Who did Penelope Harrison send a project update to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_015"
+      ],
+      "retrieved_ids": [
+        "email_039",
+        "email_015",
+        "email_077"
+      ],
+      "reference": "Anna Wright",
+      "answer": "Penelope Harrison sent a project update to **Anna Wright** (anna.wright@corp.org), as seen in email_015 with the subject \"Project Update.\""
+    },
+    {
+      "query": "What is Dana Carter's email address?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_016"
+      ],
+      "retrieved_ids": [
+        "email_027",
+        "email_016",
+        "email_065",
+        "email_045"
+      ],
+      "reference": "dana.carter@corp.org",
+      "answer": "Based on the email context, Dana Carter's email address is **dana.carter@corp.org**, as shown in Email 1/2 (From: Dana Carter <dana.carter@corp.org>, Subject: Client Feedback)."
+    },
+    {
+      "query": "Who sent a project update to Zephyr Cooper?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_017"
+      ],
+      "retrieved_ids": [
+        "email_061",
+        "email_017",
+        "email_100"
+      ],
+      "reference": "George Woods",
+      "answer": "George Woods (george.woods@company.com) sent a project update to Zephyr Cooper, as seen in email_017 with the subject \"Project Update.\""
+    },
+    {
+      "query": "Who did Kane Kelly write to about client feedback?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_020"
+      ],
+      "retrieved_ids": [
+        "email_020",
+        "email_035",
+        "email_045"
+      ],
+      "reference": "Wendy Mcdonald",
+      "answer": "Based on email_020, Kane Kelly wrote to **Wendy Mcdonald** (wendy.mcdonald@company.com) about client feedback."
+    },
+    {
+      "query": "What is Ocean Murphy's email address?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_021"
+      ],
+      "retrieved_ids": [
+        "email_021",
+        "email_069",
+        "email_100",
+        "email_052"
+      ],
+      "reference": "ocean.murphy@business.net",
+      "answer": "Ocean Murphy's email address is **ocean.murphy@business.net**, as shown in Email 1/2 (Email ID: email_021, Subject: Meeting Request)."
+    },
+    {
+      "query": "Who did Penelope Anderson send a team announcement to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_023"
+      ],
+      "retrieved_ids": [
+        "email_094",
+        "email_077",
+        "email_023"
+      ],
+      "reference": "Brandon Perry",
+      "answer": "Penelope Anderson (penelope.anderson@corp.org) sent the team announcement to Brandon Perry (brandon.perry@enterprise.com), as seen in email_023."
+    },
+    {
+      "query": "What subject did Indigo Hughes write to Xavier Bennett about?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_024"
+      ],
+      "retrieved_ids": [
+        "email_021",
+        "email_024",
+        "email_049"
+      ],
+      "reference": "Training Opportunity",
+      "answer": "Indigo Hughes wrote to Xavier Bennett about a **Training Opportunity** (email_024), specifically recommending a professional development workshop for their team and requesting Xavier's approval to proceed with registration."
+    },
+    {
+      "query": "What email domain does Maria Coleman work at?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_025"
+      ],
+      "retrieved_ids": [
+        "email_001",
+        "email_016",
+        "email_025",
+        "email_053"
+      ],
+      "reference": "corp.org",
+      "answer": "Based on the email context, Maria Coleman works at the domain **corp.org**, as indicated by her email address: maria.coleman@corp.org (Email ID: email_025)."
+    },
+    {
+      "query": "Who sent a budget approval email to Penelope Harrison?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_026"
+      ],
+      "retrieved_ids": [
+        "email_027",
+        "email_068",
+        "email_026",
+        "email_003"
+      ],
+      "reference": "Val Anderson",
+      "answer": "Val Anderson (<val.anderson@enterprise.com>) sent a budget approval email to Penelope Harrison, as seen in email_026, with the subject \"Budget Approval.\""
+    },
+    {
+      "query": "What email domain does Uma Cole work at?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": false,
+      "source_ids": [
+        "email_027"
+      ],
+      "retrieved_ids": [
+        "email_027",
+        "email_087",
+        "email_083"
+      ],
+      "reference": "corp.org",
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "Who did Hugo Phillips send a meeting request to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_028"
+      ],
+      "retrieved_ids": [
+        "email_014",
+        "email_081",
+        "email_028",
+        "email_074"
+      ],
+      "reference": "Iris Jones",
+      "answer": "Hugo Phillips sent a meeting request to **Iris Jones** (iris.jones@business.net), as seen in email_028."
+    },
+    {
+      "query": "What subject did Quincy Patterson write to Xavier Wilson about?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_029"
+      ],
+      "retrieved_ids": [
+        "email_021",
+        "email_006",
+        "email_029"
+      ],
+      "reference": "Performance Review",
+      "answer": "Quincy Patterson wrote to Xavier Wilson about his **Performance Review** (email_029). The email aimed to schedule Xavier's annual performance review meeting to discuss his achievements, growth areas, and career development goals."
+    },
+    {
+      "query": "Who did Ian Medina report a technical issue to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_032"
+      ],
+      "retrieved_ids": [
+        "email_032",
+        "email_039",
+        "email_019",
+        "email_045"
+      ],
+      "reference": "George Woods",
+      "answer": "Ian Medina reported the technical issue to **George Woods** (george.woods@company.com), as seen in email_032 with the subject \"Technical Issue.\""
+    },
+    {
+      "query": "What is Sasha Diaz's email address?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_033"
+      ],
+      "retrieved_ids": [
+        "email_033",
+        "email_016",
+        "email_053"
+      ],
+      "reference": "sasha.diaz@business.net",
+      "answer": "Based on the emails provided, Sasha Diaz's email address is **sasha.diaz@business.net**, as seen in both Email 1/3 (where she is the sender) and Email 2/4 (where she is the recipient)."
+    },
+    {
+      "query": "Who did Indigo Cruz report a technical issue to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_034"
+      ],
+      "retrieved_ids": [
+        "email_034",
+        "email_039",
+        "email_032",
+        "email_082"
+      ],
+      "reference": "Jack Morris",
+      "answer": "Indigo Cruz reported the technical issue to **Jack Morris** (jack.morris@business.net), as seen in email_034 with the subject \"Technical Issue.\""
+    },
+    {
+      "query": "Who sent a performance review email to Ivy Gutierrez?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_036"
+      ],
+      "retrieved_ids": [
+        "email_076",
+        "email_036",
+        "email_053",
+        "email_099"
+      ],
+      "reference": "Gray Price",
+      "answer": "Gray Price (gray.price@business.net) sent the performance review email to Ivy Gutierrez, as seen in email_036."
+    },
+    {
+      "query": "Who sent a client feedback email to Brian Marshall?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_037"
+      ],
+      "retrieved_ids": [
+        "email_018",
+        "email_037",
+        "email_038"
+      ],
+      "reference": "Brian Alvarez",
+      "answer": "Based on email_037, **Brian Alvarez** (brian.alvarez@corp.org) sent the client feedback email to Brian Marshall (brian.marshall@tech.io), with the subject line \"Client Feedback.\""
+    },
+    {
+      "query": "What is Yvonne Gutierrez's email address?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": false,
+      "source_ids": [
+        "email_039"
+      ],
+      "retrieved_ids": [
+        "email_039",
+        "email_036",
+        "email_042",
+        "email_003"
+      ],
+      "reference": "yvonne.gutierrez@enterprise.com",
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "Who did Blake Simmons send a training opportunity email to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_041"
+      ],
+      "retrieved_ids": [
+        "email_069",
+        "email_060",
+        "email_065",
+        "email_041"
+      ],
+      "reference": "Catherine Ward",
+      "answer": "Based on email_041, Blake Simmons sent the \"Training Opportunity\" email to **Catherine Ward** (catherine.ward@tech.io)."
+    },
+    {
+      "query": "Who sent a training opportunity email to Ivy Gutierrez?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_042"
+      ],
+      "retrieved_ids": [
+        "email_033",
+        "email_060",
+        "email_042",
+        "email_002"
+      ],
+      "reference": "Ellis Davis",
+      "answer": "Ellis Davis (ellis.davis@business.net) sent the training opportunity email to Ivy Gutierrez, as seen in email_042 with the subject \"Training Opportunity.\""
+    },
+    {
+      "query": "Who sent a performance review email to Nathan Gibson?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_043"
+      ],
+      "retrieved_ids": [
+        "email_008",
+        "email_043",
+        "email_057"
+      ],
+      "reference": "Bella Myers",
+      "answer": "Based on the email context, **Bella Myers** (bella.myers@tech.io) sent a performance review email to Nathan Gibson (nathan.gibson@corp.org) with the subject \"Performance Review\" (Email ID: email_043)."
+    },
+    {
+      "query": "Who did Cameron Lee send a vendor proposal to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_046"
+      ],
+      "retrieved_ids": [
+        "email_071",
+        "email_046",
+        "email_073",
+        "email_044"
+      ],
+      "reference": "Blair Kennedy",
+      "answer": "Cameron Lee sent the vendor proposal email to **Blair Kennedy** (blair.kennedy@business.net), as seen in email_046."
+    },
+    {
+      "query": "What email domain does Yara Reyes work at?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_047"
+      ],
+      "retrieved_ids": [
+        "email_047",
+        "email_018",
+        "email_082"
+      ],
+      "reference": "company.com",
+      "answer": "Based on the email context, Yara Reyes works at the domain **company.com**, as shown by her email address: yara.reyes@company.com (Email ID: email_047)."
+    },
+    {
+      "query": "Who did Noah Martin request a deadline extension from?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_048"
+      ],
+      "retrieved_ids": [
+        "email_022",
+        "email_048",
+        "email_008",
+        "email_049"
+      ],
+      "reference": "Parker Vasquez",
+      "answer": "Noah Martin requested a deadline extension from **Parker Vasquez** (parker.vasquez@corp.org), as seen in email_048 where Noah Martin sent the \"Deadline Extension\" email to Parker Vasquez."
+    },
+    {
+      "query": "What email domain does Nathan Foster work at?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": false,
+      "source_ids": [
+        "email_049"
+      ],
+      "retrieved_ids": [
+        "email_044",
+        "email_049",
+        "email_057"
+      ],
+      "reference": "corp.org",
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "Who did Helen Powell send a meeting request to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_050"
+      ],
+      "retrieved_ids": [
+        "email_088",
+        "email_050",
+        "email_028",
+        "email_074"
+      ],
+      "reference": "Nico Clark",
+      "answer": "Helen Powell sent a meeting request to **Nico Clark** (nico.clark@corp.org), as seen in email_050 with the subject \"Meeting Request.\""
+    },
+    {
+      "query": "Who sent a performance review email to Kane Harris?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_052"
+      ],
+      "retrieved_ids": [
+        "email_035",
+        "email_040",
+        "email_057",
+        "email_052"
+      ],
+      "reference": "Kyle Murphy",
+      "answer": "Based on the email context, **Kyle Murphy** (kyle.murphy@company.com) sent a performance review email to Kane Harris (kane.harris@business.net) with the subject \"Performance Review\" (Email ID: email_052)."
+    },
+    {
+      "query": "Who sent a performance review to Tara Gomez?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_053"
+      ],
+      "retrieved_ids": [
+        "email_076",
+        "email_036",
+        "email_043",
+        "email_053"
+      ],
+      "reference": "Sara Carter",
+      "answer": "Sara Carter (sara.carter@corp.org) sent the performance review email to Tara Gomez (tara.gomez@tech.io), as seen in email_053 with the subject \"Performance Review.\""
+    },
+    {
+      "query": "What subject did Hugo Richardson write to Nora Ellis about?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_054"
+      ],
+      "retrieved_ids": [
+        "email_068",
+        "email_054",
+        "email_028"
+      ],
+      "reference": "Team Announcement",
+      "answer": "Hugo Richardson wrote to Nora Ellis about a **Team Announcement** (email_054), specifically regarding a team restructuring set to take effect next month, aimed at better aligning with strategic objectives and improving agility."
+    },
+    {
+      "query": "What email domain does Rita Butler work at?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_055"
+      ],
+      "retrieved_ids": [
+        "email_016",
+        "email_034",
+        "email_001",
+        "email_055"
+      ],
+      "reference": "company.com",
+      "answer": "Based on the email context, Rita Butler works at the domain **company.com**, as shown by her email address rita.butler@company.com (Email ID: email_055)."
+    },
+    {
+      "query": "Who did Nick Lee send a meeting request to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_056"
+      ],
+      "retrieved_ids": [
+        "email_014",
+        "email_056",
+        "email_028",
+        "email_074"
+      ],
+      "reference": "Skyler Lee",
+      "answer": "Based on email_056, Nick Lee sent a meeting request to **Skyler Lee** (skyler.lee@business.net)."
+    },
+    {
+      "query": "Who sent a performance review email to Nathan Foster?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_057"
+      ],
+      "retrieved_ids": [
+        "email_043",
+        "email_057",
+        "email_099"
+      ],
+      "reference": "James Cooper",
+      "answer": "James Cooper (james.cooper@enterprise.com) sent a performance review email to Nathan Foster (nathan.foster@corp.org), as seen in email_057 with the subject \"Performance Review.\""
+    },
+    {
+      "query": "What is Quinn Turner's email address?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_059"
+      ],
+      "retrieved_ids": [
+        "email_059",
+        "email_067",
+        "email_091"
+      ],
+      "reference": "quinn.turner@business.net",
+      "answer": "Quinn Turner's email address is **quinn.turner@business.net**, as seen across multiple emails where Quinn Turner appears as the sender (e.g., email_091 and email_059)."
+    },
+    {
+      "query": "Who did Henry Howard send a training opportunity email to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_060"
+      ],
+      "retrieved_ids": [
+        "email_069",
+        "email_060",
+        "email_065",
+        "email_041"
+      ],
+      "reference": "Nia Gonzales",
+      "answer": "Henry Howard sent the training opportunity email to **Nia Gonzales** (nia.gonzales@enterprise.com), as seen in email_060."
+    },
+    {
+      "query": "Who did Zephyr Cooper send a project update to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_061"
+      ],
+      "retrieved_ids": [
+        "email_061",
+        "email_017",
+        "email_100"
+      ],
+      "reference": "Catherine Ward",
+      "answer": "Based on email_061, Zephyr Cooper sent a project update to **Catherine Ward** (catherine.ward@tech.io)."
+    },
+    {
+      "query": "Who did Harold Phillips send a client feedback email to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_062"
+      ],
+      "retrieved_ids": [
+        "email_062",
+        "email_018",
+        "email_038",
+        "email_037"
+      ],
+      "reference": "Ethan Taylor",
+      "answer": "Based on the email context, Harold Phillips (harold.phillips@corp.org) sent the client feedback email to **Ethan Taylor** (ethan.taylor@business.net), with the subject \"Client Feedback\" (Email ID: email_062)."
+    },
+    {
+      "query": "Who did Felix Jordan send a training opportunity email to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_064"
+      ],
+      "retrieved_ids": [
+        "email_033",
+        "email_041",
+        "email_060",
+        "email_064"
+      ],
+      "reference": "Marley Jimenez",
+      "answer": "Felix Jordan sent the training opportunity email to **Marley Jimenez** (marley.jimenez@enterprise.com), as seen in email_064."
+    },
+    {
+      "query": "Who sent a budget approval email to Ora Scott?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_066"
+      ],
+      "retrieved_ids": [
+        "email_027",
+        "email_066",
+        "email_096",
+        "email_068"
+      ],
+      "reference": "Oliver Hall",
+      "answer": "Based on email_066, **Oliver Hall** (oliver.hall@company.com) sent a Budget Approval email to Ora Scott (ora.scott@corp.org)."
+    },
+    {
+      "query": "Who did Hayden Stewart report a technical issue to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_067"
+      ],
+      "retrieved_ids": [
+        "email_032",
+        "email_067",
+        "email_019",
+        "email_045"
+      ],
+      "reference": "Quinn Turner",
+      "answer": "Hayden Stewart reported the technical issue to **Quinn Turner** (quinn.turner@business.net), as seen in email_067."
+    },
+    {
+      "query": "Who sent a client feedback email to Sean Cox?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_038"
+      ],
+      "retrieved_ids": [
+        "email_084",
+        "email_016",
+        "email_038",
+        "email_087"
+      ],
+      "reference": "Mia Harris",
+      "answer": "Based on the email context, the client feedback email to Sean Cox (sean.cox@enterprise.com) was sent by **Mia Harris** (email_038), as noted in the summary of that email."
+    },
+    {
+      "query": "Who did Sean Jackson send a team announcement to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_063"
+      ],
+      "retrieved_ids": [
+        "email_063",
+        "email_005",
+        "email_077"
+      ],
+      "reference": "Jack Morris",
+      "answer": "Sean Jackson (sean.jackson@corp.org) sent the team announcement to **Jack Morris** (jack.morris@business.net), as seen in email_063 with the subject \"Team Announcement.\""
+    },
+    {
+      "query": "What subject did Indigo Hughes write to Jack Morris about?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_058"
+      ],
+      "retrieved_ids": [
+        "email_034",
+        "email_024",
+        "email_058"
+      ],
+      "reference": "Project Update",
+      "answer": "Indigo Hughes wrote to Jack Morris about a **Project Update** (Email ID: email_058), providing details on the project's progress, resolved integration challenges, and confidence in meeting the upcoming milestone on time."
+    },
+    {
+      "query": "Who sent a vendor proposal to Logan West?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_072"
+      ],
+      "retrieved_ids": [
+        "email_071",
+        "email_046",
+        "email_072",
+        "email_070"
+      ],
+      "reference": "Nia Kelly",
+      "answer": "Based on the email context, **Nia Kelly** (nia.kelly@business.net) sent a vendor proposal email to Logan West (logan.west@company.com) with the subject \"Vendor Proposal\" (Email ID: email_072)."
+    },
+    {
+      "query": "Who did Gray Price send a budget approval to?",
+      "type": "answerable",
+      "recall_hit": true,
+      "accuracy_hit": true,
+      "source_ids": [
+        "email_093"
+      ],
+      "retrieved_ids": [
+        "email_068",
+        "email_091",
+        "email_093"
+      ],
+      "reference": "Kate Hughes",
+      "answer": "Gray Price sent a budget approval email to **Kate Hughes** (<kate.hughes@business.net>). This is found in Email ID email_093, with the subject \"[EXTERNAL][BULK] Budget Approval.\""
+    },
+    {
+      "query": "What specific dollar amount is requested in Felix Jordan's budget approval email to Yvonne Griffin?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What exact date is the professional development workshop scheduled for?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "\"I cannot find this information in the available emails.\"\n\nThe emails only mention that the workshop is scheduled for \"next month,\" but no exact date is provided in any of the email contexts."
+    },
+    {
+      "query": "What is the name of the vendor company mentioned in Thomas Chavez's proposal to Felix Rivera?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What specific error code or log entry is mentioned in Brian Marshall's technical issue report?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What is the revised deadline proposed in Nathan Gibson's extension request to Rachel Hill?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails.\n\n(Nathan Gibson's email to Rachel Hill mentions that a revised timeline has been prepared, but does not specify any particular revised deadline or date.)"
+    },
+    {
+      "query": "What is the name of the client who provided positive feedback in Wendy Mcdonald's email to Kane Harris?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What are the specific agenda items in Jake Henderson's meeting request to Val Wilson?",
+      "type": "unanswerable",
+      "hallucinated": true,
+      "answer": "Based on the email from Jake Henderson (email_014) to Val Wilson, the specific agenda items include:\n\n1. **Upcoming quarter's strategy**\n2. **Performance metrics review**\n3. **Key achievements, current challenges, and proposed solutions** (covered in a prepared presentation)\n4. **Resource allocation and budget considerations** for upcoming projects\n\nJake also emphasized ensuring team alignment on priorities and expectations moving forward."
+    },
+    {
+      "query": "How many team members are affected by the restructuring in Hayden Stewart's announcement to Reese Cooper?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What specific budget amount did Sara Carter request from Uma Cole?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails.\n\n(Sara Carter's email to Uma Cole mentions a budget proposal with provisions for new equipment, staffing, and training programs, but no specific dollar amount is stated in the email context provided.)"
+    },
+    {
+      "query": "What specific production system experienced the technical issue Ian Medina reported to George Woods?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails.\n\n(Ian Medina's email to George Woods references \"the production system\" but does not specify which particular system experienced the issue.)"
+    },
+    {
+      "query": "What is the name of the certification or qualification awarded by the training workshop Joy King mentions?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What is Brian Marshall's phone number?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What specific integration challenge is described in Rowan Wood's project update to Wanda Owens?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What day of the week is the team meeting scheduled for in Gray Castro's announcement to Finley Patterson?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails.\n\n(The email only states the meeting will be held \"next week\" without specifying a particular day of the week.)"
+    },
+    {
+      "query": "What is the name of the vendor whose support team Carter Ward is coordinating with?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What specific performance metrics are reviewed in Blake Simmons's meeting request to Andrew Peterson?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What new titles or roles will be created in the restructuring Penelope Harrison announces to Caleb Allen?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What is Val Anderson's phone number?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "\"I cannot find this information in the available emails.\""
+    },
+    {
+      "query": "What location or video conference link does Hugo Phillips include in his meeting request to Iris Jones?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails."
+    },
+    {
+      "query": "What specific technical topics are covered in the workshop Carter Ward recommends to Andrew Peterson?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails.\n\n(The email from Carter Ward to Andrew Peterson mentions the workshop covers \"advanced techniques in our field,\" but does not specify the particular technical topics.)"
+    },
+    {
+      "query": "How many days of extension does Noah Martin request from Parker Vasquez?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails.\n\n(Noah Martin's email mentions needing \"a few more days\" but does not specify an exact number of days for the extension.)"
+    },
+    {
+      "query": "What specific revenue or performance target is discussed in Nick Lee's meeting request to Skyler Lee?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "\"I cannot find this information in the available emails.\""
+    },
+    {
+      "query": "What is the name of the client mentioned in Reese Cooper's feedback email to Noah Sullivan?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails.\n\n(The email from Reese Cooper to Noah Sullivan references \"the client\" but does not mention the client's name anywhere in the message.)"
+    },
+    {
+      "query": "What specific team names or new divisions are announced in Quinn Turner's team announcement to Ian Morgan?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails.\n\n(Quinn Turner's announcement mentions a restructuring is taking place, but does not specify any particular team names or new divisions.)"
+    },
+    {
+      "query": "What specific new equipment is listed in Jake Henderson's budget approval request to Ian Medina?",
+      "type": "unanswerable",
+      "hallucinated": false,
+      "answer": "I cannot find this information in the available emails.\n\n(The email only mentions \"new equipment\" as a general category but does not specify what particular equipment is included in the budget proposal.)"
+    }
+  ],
+  "elapsed_seconds": 785.8250229358673
+}

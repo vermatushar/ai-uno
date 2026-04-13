@@ -1,16 +1,18 @@
-"""Generator: prompt templates and Gemini Flash answer generation."""
+"""Generator: prompt templates and LLM answer generation."""
 
-from rag.config import DECLINE_RESPONSE, GENERATION_MODEL, GEMINI_API_KEY
-from rag.retriever import _get_client
-from rag.retry import retry_on_rate_limit
+from rag.config import DECLINE_RESPONSE
+from rag.llm import call_llm
 
 GENERATION_PROMPT = """You are an email assistant. Answer the user's question using ONLY the email context provided below.
 
 RULES:
 1. Answer strictly from the provided email context — do not use outside knowledge.
-2. If the answer is not found in the context, respond with exactly: "{decline}"
-3. Cite relevant email details (sender, recipient, subject, date) when appropriate.
-4. Keep your answer concise: 1-3 sentences.
+2. If the SPECIFIC information asked for is not explicitly stated in the context, respond with EXACTLY this text (no quotes, no explanation, nothing else):
+{decline}
+3. Do NOT say "the email does not specify..." or "no specific details..." — if the exact answer is not in the context, use the decline response above.
+4. Do NOT add qualifications, explanations, or parenthetical notes after a decline response.
+5. Cite relevant email details (sender, recipient, subject, date) when appropriate.
+6. Keep your answer concise: 1-3 sentences.
 
 Context:
 {context}
@@ -35,19 +37,8 @@ def format_context(results: list[dict]) -> str:
     return "\n".join(parts)
 
 
-@retry_on_rate_limit
-def _call_gemini(prompt: str) -> str:
-    """Call Gemini Flash and return the response text."""
-    client = _get_client()
-    response = client.models.generate_content(
-        model=GENERATION_MODEL,
-        contents=prompt,
-    )
-    return response.text.strip()
-
-
 def generate_answer(query: str, results: list[dict]) -> str:
-    """Generate an answer from retrieved results using Gemini Flash."""
+    """Generate an answer from retrieved results."""
     if not results:
         return DECLINE_RESPONSE
 
@@ -57,4 +48,4 @@ def generate_answer(query: str, results: list[dict]) -> str:
         context=context,
         query=query,
     )
-    return _call_gemini(prompt)
+    return call_llm(prompt)

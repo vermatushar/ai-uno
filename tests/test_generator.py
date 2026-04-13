@@ -105,7 +105,7 @@ class TestGenerateAnswer:
 
     def test_returns_answer_string(self):
         results = [_make_result(parent_text="The deadline is March 31st.")]
-        with patch("rag.generator._call_gemini", return_value="The deadline is March 31st."):
+        with patch("rag.generator.call_llm", return_value="The deadline is March 31st."):
             answer = generate_answer("What is the deadline?", results)
         assert isinstance(answer, str)
         assert len(answer) > 0
@@ -116,7 +116,7 @@ class TestGenerateAnswer:
             from_addr="sender@test.com",
             parent_text="Budget approved for $10,000.",
         )]
-        with patch("rag.generator._call_gemini", return_value="Budget is $10,000.") as mock_call:
+        with patch("rag.generator.call_llm", return_value="Budget is $10,000.") as mock_call:
             generate_answer("What is the budget?", results)
         prompt_used = mock_call.call_args[0][0]
         # Prompt must include context with email details
@@ -124,14 +124,14 @@ class TestGenerateAnswer:
 
     def test_passes_query_to_prompt(self):
         results = [_make_result()]
-        with patch("rag.generator._call_gemini", return_value="Some answer.") as mock_call:
+        with patch("rag.generator.call_llm", return_value="Some answer.") as mock_call:
             generate_answer("Who approved the budget?", results)
         prompt_used = mock_call.call_args[0][0]
         assert "Who approved the budget?" in prompt_used
 
     def test_calls_gemini_with_non_empty_results(self):
         results = [_make_result()]
-        with patch("rag.generator._call_gemini", return_value="Answer text.") as mock_call:
+        with patch("rag.generator.call_llm", return_value="Answer text.") as mock_call:
             answer = generate_answer("Some query?", results)
         mock_call.assert_called_once()
         assert answer == "Answer text."
@@ -141,7 +141,7 @@ class TestGenerateAnswer:
             _make_result("chunk-1", from_addr="alice@a.com", parent_text="Alice's message."),
             _make_result("chunk-2", from_addr="bob@b.com", parent_text="Bob's reply."),
         ]
-        with patch("rag.generator._call_gemini", return_value="Composite answer.") as mock_call:
+        with patch("rag.generator.call_llm", return_value="Composite answer.") as mock_call:
             generate_answer("What did they say?", results)
         prompt_used = mock_call.call_args[0][0]
         assert "alice@a.com" in prompt_used or "Alice's message" in prompt_used

@@ -35,7 +35,7 @@ VALID_JSON_RESPONSE = json.dumps({
 class TestEnrichEmail:
     def test_returns_enriched_metadata(self):
         email = _make_email()
-        with patch("rag.enricher._call_gemini", return_value=VALID_JSON_RESPONSE):
+        with patch("rag.enricher.call_llm", return_value=VALID_JSON_RESPONSE):
             result = enrich_email(email)
         assert isinstance(result, EnrichedMetadata)
         assert result.topic == "project update"
@@ -46,14 +46,14 @@ class TestEnrichEmail:
 
     def test_handles_malformed_json(self):
         email = _make_email()
-        with patch("rag.enricher._call_gemini", return_value="this is not json {{{}"):
+        with patch("rag.enricher.call_llm", return_value="this is not json {{{}"):
             result = enrich_email(email)
         assert isinstance(result, EnrichedMetadata)
         assert result.topic == "unknown"
 
     def test_summary_field_populated(self):
         email = _make_email()
-        with patch("rag.enricher._call_gemini", return_value=VALID_JSON_RESPONSE):
+        with patch("rag.enricher.call_llm", return_value=VALID_JSON_RESPONSE):
             result = enrich_email(email)
         assert result.summary
         assert len(result.summary) > 0
@@ -61,7 +61,7 @@ class TestEnrichEmail:
     def test_handles_empty_json_object(self):
         """Empty JSON dict should return defaults without crashing."""
         email = _make_email()
-        with patch("rag.enricher._call_gemini", return_value="{}"):
+        with patch("rag.enricher.call_llm", return_value="{}"):
             result = enrich_email(email)
         assert isinstance(result, EnrichedMetadata)
         assert result.topic == "unknown"
@@ -72,7 +72,7 @@ class TestEnrichEmail:
         """LLM sometimes wraps JSON in markdown code fences."""
         email = _make_email()
         wrapped = f"```json\n{VALID_JSON_RESPONSE}\n```"
-        with patch("rag.enricher._call_gemini", return_value=wrapped):
+        with patch("rag.enricher.call_llm", return_value=wrapped):
             result = enrich_email(email)
         assert result.topic == "project update"
 
@@ -80,13 +80,13 @@ class TestEnrichEmail:
 class TestEnrichEmailsBatch:
     def test_returns_dict_keyed_by_email_id(self):
         emails = [_make_email("email_001"), _make_email("email_002")]
-        with patch("rag.enricher._call_gemini", return_value=VALID_JSON_RESPONSE):
+        with patch("rag.enricher.call_llm", return_value=VALID_JSON_RESPONSE):
             result = enrich_emails_batch(emails)
         assert set(result.keys()) == {"email_001", "email_002"}
 
     def test_each_value_is_enriched_metadata(self):
         emails = [_make_email("email_001")]
-        with patch("rag.enricher._call_gemini", return_value=VALID_JSON_RESPONSE):
+        with patch("rag.enricher.call_llm", return_value=VALID_JSON_RESPONSE):
             result = enrich_emails_batch(emails)
         assert isinstance(result["email_001"], EnrichedMetadata)
 

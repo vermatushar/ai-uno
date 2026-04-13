@@ -5,10 +5,12 @@ load_dotenv()
 
 # API
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 
 # Models
-EMBEDDING_MODEL = "gemini-embedding-001"
-GENERATION_MODEL = "gemini-2.0-flash"
+EMBEDDING_MODEL = "gemini-embedding-001"  # Gemini only (Anthropic has no embeddings)
+GENERATION_MODEL = "claude-sonnet-4-6"    # Anthropic model for all LLM tasks
+LLM_PROVIDER = "anthropic"                # "anthropic" or "gemini"
 SENTENCE_MODEL = "all-MiniLM-L6-v2"
 
 # Chunking thresholds
@@ -35,6 +37,10 @@ PARENTS_COLLECTION = "email_parents"
 # Paths
 EMAILS_DIR = "emails"
 TEST_QUERIES_PATH = "test_queries.json"
+
+# Rate limiting / retry
+MAX_RETRIES = 5
+RETRY_BASE_DELAY = 2  # seconds, exponential backoff: 2, 4, 8, 16, 32
 
 # Generation
 DECLINE_RESPONSE = "I cannot find this information in the available emails."

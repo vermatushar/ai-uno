@@ -34,20 +34,20 @@ def _make_result(chunk_id: str, distance: float = 0.2, chunk_text: str = "some t
 
 class TestGenerateHydeDocument:
     def test_returns_string(self):
-        with patch("rag.retriever._call_gemini", return_value="Hypothetical email body text.") as mock_call:
+        with patch("rag.retriever.call_llm", return_value="Hypothetical email body text.") as mock_call:
             result = generate_hyde_document("What is the project deadline?")
         assert isinstance(result, str)
         assert len(result) > 0
         mock_call.assert_called_once()
 
     def test_passes_query_in_prompt(self):
-        with patch("rag.retriever._call_gemini", return_value="Some email body.") as mock_call:
+        with patch("rag.retriever.call_llm", return_value="Some email body.") as mock_call:
             generate_hyde_document("Who sent the budget report?")
         call_args = mock_call.call_args[0][0]
         assert "Who sent the budget report?" in call_args
 
     def test_uses_hyde_prompt_template(self):
-        with patch("rag.retriever._call_gemini", return_value="Response") as mock_call:
+        with patch("rag.retriever.call_llm", return_value="Response") as mock_call:
             generate_hyde_document("test query")
         call_args = mock_call.call_args[0][0]
         # HYDE_PROMPT should mention "hypothetical email"
@@ -60,23 +60,23 @@ class TestGenerateHydeDocument:
 
 class TestExpandQuery:
     def test_returns_list(self):
-        with patch("rag.retriever._call_gemini", return_value="Reformulation one\nReformulation two\nReformulation three"):
+        with patch("rag.retriever.call_llm", return_value="Reformulation one\nReformulation two\nReformulation three"):
             result = expand_query("What is the deadline?")
         assert isinstance(result, list)
 
     def test_includes_original(self):
         original = "What is the project budget?"
-        with patch("rag.retriever._call_gemini", return_value="Alt question one\nAlt question two"):
+        with patch("rag.retriever.call_llm", return_value="Alt question one\nAlt question two"):
             result = expand_query(original)
         assert result[0] == original
 
     def test_includes_expansions(self):
-        with patch("rag.retriever._call_gemini", return_value="Alt one\nAlt two\nAlt three"):
+        with patch("rag.retriever.call_llm", return_value="Alt one\nAlt two\nAlt three"):
             result = expand_query("Some query")
         assert len(result) >= 2  # original + at least one expansion
 
     def test_empty_gemini_response_returns_original_only(self):
-        with patch("rag.retriever._call_gemini", return_value=""):
+        with patch("rag.retriever.call_llm", return_value=""):
             result = expand_query("My query")
         assert result == ["My query"]
 
@@ -169,7 +169,7 @@ class TestRetrieve:
         store = self._make_store(results_per_query=5)
         mock_ranker = MagicMock()
         mock_ranker.rerank.return_value = [{"id": i, "score": 5 - i} for i in range(5)]
-        with patch("rag.retriever._call_gemini", return_value="Hypothetical doc"), \
+        with patch("rag.retriever.call_llm", return_value="Hypothetical doc"), \
              patch("rag.retriever.embed_texts", return_value=[[0.1] * 768]), \
              patch("rag.retriever.embed_query", return_value=[0.2] * 768), \
              patch("rag.retriever._get_ranker", return_value=mock_ranker):
@@ -180,7 +180,7 @@ class TestRetrieve:
         store = self._make_store(results_per_query=5)
         mock_ranker = MagicMock()
         mock_ranker.rerank.return_value = [{"id": i, "score": 5 - i} for i in range(5)]
-        with patch("rag.retriever._call_gemini", return_value="Hypothetical doc"), \
+        with patch("rag.retriever.call_llm", return_value="Hypothetical doc"), \
              patch("rag.retriever.embed_texts", return_value=[[0.1] * 768]), \
              patch("rag.retriever.embed_query", return_value=[0.2] * 768), \
              patch("rag.retriever._get_ranker", return_value=mock_ranker):
@@ -195,7 +195,7 @@ class TestRetrieve:
         store.query.return_value = [_make_result("chunk-only", distance=0.1)]
         mock_ranker = MagicMock()
         mock_ranker.rerank.return_value = [{"id": 0, "score": 1.0}]
-        with patch("rag.retriever._call_gemini", return_value="Hypothetical doc\nExpansion 1\nExpansion 2\nExpansion 3"), \
+        with patch("rag.retriever.call_llm", return_value="Hypothetical doc\nExpansion 1\nExpansion 2\nExpansion 3"), \
              patch("rag.retriever.embed_texts", return_value=[[0.1] * 768]), \
              patch("rag.retriever.embed_query", return_value=[0.2] * 768), \
              patch("rag.retriever._get_ranker", return_value=mock_ranker):
@@ -213,7 +213,7 @@ class TestRetrieve:
         ]
         mock_ranker = MagicMock()
         mock_ranker.rerank.return_value = [{"id": i, "score": 10 - i} for i in range(5)]
-        with patch("rag.retriever._call_gemini", return_value="Hypothetical doc"), \
+        with patch("rag.retriever.call_llm", return_value="Hypothetical doc"), \
              patch("rag.retriever.embed_texts", return_value=[[0.1] * 768]), \
              patch("rag.retriever.embed_query", return_value=[0.2] * 768), \
              patch("rag.retriever._get_ranker", return_value=mock_ranker):

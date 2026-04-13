@@ -172,14 +172,14 @@ class TestCheckGrounding:
     def test_accepted_when_both_pass(self):
         chunks = [_make_chunk("Alice confirmed the deadline is March 31st.")]
         answer = "The deadline is March 31st, as confirmed by Alice."
-        with patch("rag.grounding._call_gemini_judge", return_value=4):
+        with patch("rag.grounding._call_llm_judge", return_value=4):
             result = check_grounding(answer, chunks)
         assert result == answer
 
     def test_declined_when_judge_fails(self):
         chunks = [_make_chunk("Some unrelated content.")]
         answer = "The deadline is March 31st."
-        with patch("rag.grounding._call_gemini_judge", return_value=1):
+        with patch("rag.grounding._call_llm_judge", return_value=1):
             result = check_grounding(answer, chunks)
         assert result == DECLINE_RESPONSE
 
@@ -187,7 +187,7 @@ class TestCheckGrounding:
         """Decline answers bypass both checks and are returned unchanged."""
         answer = DECLINE_RESPONSE
         chunks = [_make_chunk("Some context.")]
-        with patch("rag.grounding._call_gemini_judge") as mock_judge:
+        with patch("rag.grounding._call_llm_judge") as mock_judge:
             result = check_grounding(answer, chunks)
         # Judge should not be called for decline answers
         mock_judge.assert_not_called()
@@ -197,14 +197,14 @@ class TestCheckGrounding:
         chunks = [_make_chunk("The meeting was about logistics.")]
         # Answer contains entities not in context
         answer = "Zara Smith approved $500,000 via zara@megacorp.com."
-        with patch("rag.grounding._call_gemini_judge", return_value=5):
+        with patch("rag.grounding._call_llm_judge", return_value=5):
             result = check_grounding(answer, chunks)
         assert result == DECLINE_RESPONSE
 
     def test_judge_called_when_entity_grounding_passes(self):
         chunks = [_make_chunk("alice@test.com sent the report.")]
         answer = "alice@test.com sent the report."
-        with patch("rag.grounding._call_gemini_judge", return_value=4) as mock_judge:
+        with patch("rag.grounding._call_llm_judge", return_value=4) as mock_judge:
             result = check_grounding(answer, chunks)
         mock_judge.assert_called_once()
         assert result == answer
@@ -213,7 +213,7 @@ class TestCheckGrounding:
         """Score exactly at LLM_JUDGE_THRESHOLD (3) should pass."""
         chunks = [_make_chunk("The project was completed.")]
         answer = "The project was completed."
-        with patch("rag.grounding._call_gemini_judge", return_value=3):
+        with patch("rag.grounding._call_llm_judge", return_value=3):
             result = check_grounding(answer, chunks)
         assert result == answer
 
@@ -221,6 +221,6 @@ class TestCheckGrounding:
         """Score below LLM_JUDGE_THRESHOLD (2) should decline."""
         chunks = [_make_chunk("Unrelated content here.")]
         answer = "XYZ happened."
-        with patch("rag.grounding._call_gemini_judge", return_value=2):
+        with patch("rag.grounding._call_llm_judge", return_value=2):
             result = check_grounding(answer, chunks)
         assert result == DECLINE_RESPONSE

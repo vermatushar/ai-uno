@@ -1,13 +1,9 @@
-"""LLM metadata enrichment via Gemini Flash."""
+"""LLM metadata enrichment."""
 
 import json
 from dataclasses import dataclass, field
 
-from rag.retry import retry_on_rate_limit
-
-from google import genai
-
-from rag.config import GEMINI_API_KEY, GENERATION_MODEL
+from rag.llm import call_llm
 from rag.parser import ParsedEmail
 
 ENRICHMENT_PROMPT = """\
@@ -42,27 +38,6 @@ class EnrichedMetadata:
     sentiment: str = "neutral"
 
 
-_client = None
-
-
-def _get_client():
-    global _client
-    if _client is None:
-        _client = genai.Client(api_key=GEMINI_API_KEY)
-    return _client
-
-
-@retry_on_rate_limit
-def _call_gemini(prompt: str) -> str:
-    """Call Gemini Flash and return the text response."""
-    client = _get_client()
-    response = client.models.generate_content(
-        model=GENERATION_MODEL,
-        contents=prompt,
-    )
-    return response.text
-
-
 def enrich_email(email: ParsedEmail) -> EnrichedMetadata:
     """Enrich a single email with LLM-extracted metadata.
 
@@ -75,7 +50,7 @@ def enrich_email(email: ParsedEmail) -> EnrichedMetadata:
         date=email.date,
         body=email.body,
     )
-    raw = _call_gemini(prompt)
+    raw = call_llm(prompt)
 
     try:
         # Strip markdown code fences if present

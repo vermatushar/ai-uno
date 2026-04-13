@@ -38,7 +38,7 @@ Garbled encoding: `ftfy` + `chardet`. Duplicate headers: first occurrence. Missi
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env  # Add your GEMINI_API_KEY
+cp .env.example .env  # Add your GEMINI_API_KEY and ANTHROPIC_API_KEY
 ```
 
 ## Usage
@@ -58,16 +58,14 @@ python main.py eval
 
 | Metric | Score | Target | Pass? |
 |---|---|---|---|
-| Recall@5 | X.XXXX | ≥ 0.80 | |
-| Answer Accuracy | X.XXXX | ≥ 0.75 | |
-| Hallucination Rate | X.XXXX | ≤ 0.20 | |
-
-*(Updated after running `python main.py eval`)*
+| Recall@5 | 1.0000 | ≥ 0.80 | Y |
+| Answer Accuracy | 0.9333 | ≥ 0.75 | Y |
+| Hallucination Rate | 0.0400 | ≤ 0.20 | Y |
 
 ## Tech Stack
 
 - **Embedding:** Gemini Embedding 001 (`gemini-embedding-001`) with task_type
-- **LLM:** Gemini 2.0 Flash
+- **LLM:** Claude Sonnet 4.6 (`claude-sonnet-4-6`) via Anthropic API
 - **Vector Store:** ChromaDB (embedded)
 - **Re-ranking:** FlashRank
 - **Semantic Chunking:** sentence-transformers (`all-MiniLM-L6-v2`)

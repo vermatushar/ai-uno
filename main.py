@@ -36,16 +36,20 @@ def main():
         print("  python main.py eval                 — Run evaluation on test queries")
         sys.exit(1)
 
-    command = sys.argv[1]
-    pipeline = RAGPipeline()
+    # Check for --skip-enrichment flag
+    skip_enrichment = "--skip-enrichment" in sys.argv
+    args = [a for a in sys.argv if a != "--skip-enrichment"]
+
+    command = args[1]
+    pipeline = RAGPipeline(skip_enrichment=skip_enrichment)
 
     if command == "ingest":
         cmd_ingest(pipeline)
     elif command == "query":
-        if len(sys.argv) < 3:
+        if len(args) < 3:
             print('Error: provide a query string. Usage: python main.py query "Who approved the budget?"')
             sys.exit(1)
-        cmd_query(pipeline, sys.argv[2])
+        cmd_query(pipeline, args[2])
     elif command == "eval":
         cmd_eval(pipeline)
     else:

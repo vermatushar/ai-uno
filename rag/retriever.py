@@ -1,20 +1,16 @@
 """Retriever: HyDE primary, multi-query fallback, FlashRank reranking."""
 
 from flashrank import Ranker, RerankRequest
-from google import genai
 
 from rag.config import (
     FINAL_TOP_K,
-    GEMINI_API_KEY,
-    GENERATION_MODEL,
     MULTI_QUERY_FALLBACK_THRESHOLD,
     NUM_QUERY_EXPANSIONS,
     TOP_K_PER_QUERY,
 )
 from rag.embedder import embed_query, embed_texts
-from rag.retry import retry_on_rate_limit
+from rag.llm import call_llm
 
-_client = None
 _ranker = None
 
 HYDE_PROMPT = """Write a short hypothetical email snippet (2-3 sentences) that would directly answer the following question. Write only the email body text, no subject or headers.
@@ -30,13 +26,6 @@ Original question: {query}
 Reformulations:"""
 
 
-def _get_client() -> genai.Client:
-    global _client
-    if _client is None:
-        _client = genai.Client(api_key=GEMINI_API_KEY)
-    return _client
-
-
 def _get_ranker() -> Ranker:
     global _ranker
     if _ranker is None:
@@ -44,27 +33,16 @@ def _get_ranker() -> Ranker:
     return _ranker
 
 
-@retry_on_rate_limit
-def _call_gemini(prompt: str) -> str:
-    """Call Gemini Flash and return the response text."""
-    client = _get_client()
-    response = client.models.generate_content(
-        model=GENERATION_MODEL,
-        contents=prompt,
-    )
-    return response.text.strip()
-
-
 def generate_hyde_document(query: str) -> str:
     """Generate a hypothetical email document that would answer the query."""
     prompt = HYDE_PROMPT.format(query=query)
-    return _call_gemini(prompt)
+    return call_llm(prompt, max_tokens=256)
 
 
 def expand_query(query: str) -> list[str]:
     """Generate multi-query expansions. Returns [original] + expansions."""
     prompt = EXPAND_PROMPT.format(n=NUM_QUERY_EXPANSIONS, query=query)
-    raw = _call_gemini(prompt)
+    raw = call_llm(prompt, max_tokens=256)
     expansions = [line.strip() for line in raw.splitlines() if line.strip()]
     return [query] + expansions
 
